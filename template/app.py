@@ -170,7 +170,7 @@ while True:
 
     for classe, prob in resultados.items():
 
-        if classe == "garrafa_ok":
+        if classe in ["garrafa_ok", "sem_garrafa"]:
             continue
 
         if prob >= THRESHOLD:
@@ -184,17 +184,18 @@ while True:
     )
 
     garrafa_ok_prob = resultados["garrafa_ok"]
+    sem_garrafa_prob = resultados["sem_garrafa"]
 
-    if (
-        len(defeitos) == 0
-        and garrafa_ok_prob >= THRESHOLD
-    ):
+    if sem_garrafa_prob >= THRESHOLD:
+        status = "SEM GARRAFA"
+        status_color = (0, 255, 255)
+    elif len(defeitos) == 0 and garrafa_ok_prob >= THRESHOLD:
         status = "APROVADA"
         status_color = (0, 255, 0)
     else:
         status = "REPROVADA"
         status_color = (0, 0, 255)
-
+    
     # -------------------------
     # PAINEL TRANSPARENTE
     # -------------------------
@@ -258,8 +259,18 @@ while True:
     )
 
     y = 75
-
-    if status == "APROVADA":
+    
+    if status == "SEM GARRAFA":
+        cv2.putText(
+            frame,
+            "Nenhuma garrafa detectada",
+            (10, y),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.65,
+            (0, 255, 255),
+            2
+        ) 
+    elif status == "APROVADA":
 
         cv2.putText(
             frame,
