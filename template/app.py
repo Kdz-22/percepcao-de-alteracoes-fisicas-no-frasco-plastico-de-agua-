@@ -10,18 +10,15 @@ import time
 MODEL_PATH = "template/modelo_garrafas.keras"
 
 CLASSES = [
-    "amassada",
     "garrafa_ok",
-    "rotulo_torto",
     "sem_garrafa",
     "sem_rotulo",
-    "sem_tampa",
-    "tampa_errada"
+    "sem_tampa"
 ]
 
 IMG_SIZE = (224, 224)
 
-THRESHOLD = 0.50
+THRESHOLD = 0.30
 
 PREDICT_EVERY_N_FRAMES = 3
 MAX_HISTORY = 10
@@ -168,23 +165,18 @@ while True:
 
     defeitos = []
 
-    for classe, prob in resultados.items():
-
-        if classe in ["garrafa_ok", "sem_garrafa"]:
-            continue
-
-        if prob >= THRESHOLD:
-            defeitos.append(
-                (classe, prob)
-            )
-
-    defeitos.sort(
-        key=lambda x: x[1],
-        reverse=True
-    )
-
     garrafa_ok_prob = resultados["garrafa_ok"]
     sem_garrafa_prob = resultados["sem_garrafa"]
+    sem_rotulo_prob = resultados["sem_rotulo"]
+    sem_tampa_prob = resultados["sem_tampa"]
+
+    if sem_rotulo_prob >= THRESHOLD:
+        defeitos.append(("sem_rotulo", sem_rotulo_prob))
+
+    if sem_tampa_prob >= THRESHOLD:
+        defeitos.append(("sem_tampa", sem_tampa_prob))
+
+    defeitos.sort(key=lambda x: x[1], reverse=True)
 
     if sem_garrafa_prob >= THRESHOLD:
         status = "SEM GARRAFA"
@@ -299,8 +291,7 @@ while True:
         for defeito, prob in defeitos[:4]:
 
             texto = (
-                f"{defeito.replace('_', ' ').upper()} "
-                f"({prob*100:.1f}%)"
+                f"{'SEM RÓTULO' if defeito=='sem_rotulo' else 'SEM TAMPA'} ({prob*100:.1f}%)"
             )
 
             cv2.putText(
