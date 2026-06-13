@@ -390,6 +390,14 @@ while True:
 
     if cv2.waitKey(1) & 0xFF == ord("q"):
         break
+    
+    top3 = sorted(
+        resultados.items(),
+        key=lambda x: x[1],
+        reverse=True
+    )[:3]
+
+    print(top3)
 
 # =========================
 # FINALIZAÇÃO
