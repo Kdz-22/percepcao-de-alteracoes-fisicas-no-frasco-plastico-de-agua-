@@ -7,7 +7,7 @@ import time
 # CONFIGURAÇÕES
 # =========================
 
-MODEL_PATH = "template/modelo_garrafas.keras"
+MODEL_PATH = "modelo_garrafas.keras"
 
 CLASSES = [
     "garrafa_ok",
@@ -291,7 +291,7 @@ while True:
         for defeito, prob in defeitos[:4]:
 
             texto = (
-                f"{'SEM RÓTULO' if defeito=='sem_rotulo' else 'SEM TAMPA'} ({prob*100:.1f}%)"
+                f"{'SEM ROTULO' if defeito=='sem_rotulo' else 'SEM TAMPA'} ({prob*100:.1f}%)"
             )
 
             cv2.putText(
