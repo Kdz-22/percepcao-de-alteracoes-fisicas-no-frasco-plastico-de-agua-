@@ -23,7 +23,7 @@ THRESHOLD = 0.30
 PREDICT_EVERY_N_FRAMES = 3
 MAX_HISTORY = 10
 
-# ROI para Full HD
+# ROI 
 ROI_W = 600
 ROI_H = 900
 
@@ -189,7 +189,7 @@ while True:
         status_color = (0, 0, 255)
     
     # -------------------------
-    # PAINEL TRANSPARENTE
+    # PAINEL 
     # -------------------------
 
     overlay = frame.copy()
@@ -329,7 +329,7 @@ while True:
             y += 45
 
     # -------------------------
-    # FPS SUAVIZADO
+    # FPS 
     # -------------------------
 
     current_time = time.time()
